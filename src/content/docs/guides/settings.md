@@ -21,6 +21,9 @@ Select the primary connection methods you use (Wireless, USB, or Self-Mode). Thi
 ### Language
 Manually select the application language. Open Headunit supports 20+ languages including English, German, Spanish, French, Italian, Portuguese, and more. Changes are applied instantly.
 
+### Check for Updates (v3.5.0+)
+Check on-demand whether a newer version of Open Headunit is available on GitHub. On legacy Android versions below 5.0, this directly downloads and opens the APK package for installation.
+
 ### Vehicle Info Settings (v3.2.0+)
 Customize the vehicle **Make**, **Model**, and **Year** reported to Android Auto during the initial protocol handshake.
 
@@ -48,11 +51,18 @@ Defines how the app handles wireless connections. The tablet waits for a trigger
 Implements the official Android Auto Wireless protocol. Allows phones to find the tablet directly in the Android Auto settings without a helper app.
 *   **Native AP Transport:** Choose whether the tablet hosts a local Wi-Fi Hotspot or establishes a Wi-Fi Direct P2P group.
 *   **Wi-Fi Direct & Hotspot Bands (v3.2.0+):** Select the preferred Wi-Fi band (**Auto**, **2.4 GHz**, or **5 GHz**) for wireless connections. Includes support for **P2P Legacy 5 GHz Upper Band** (channels 149–165) for compatibility with hardware that cannot establish groups on lower DFS channels.
+*   **WiFi Direct Name and Password (v3.5.0+):** Customize the network name and passphrase used for the WiFi Direct group on Android 10+ (API 29+). When changing the password, the network name is automatically updated as well, preventing phones from rejecting the connection due to cached outdated passwords.
+*   **Details of Offered Network (v3.5.0+):** Dialog displaying the exact active credentials (Network Name, Password, and BSSID hardware address) offered to the phone, with one-tap copy and diagnostics if system Location permissions mask the BSSID.
+*   **WiFi Direct Group Reuse (v3.5.0+):** Re-uses established WiFi Direct groups without destroying and recreating them across reconnections, cutting reconnect times to ~1.1s and sending rejection packets on stale ports to prevent phone retry loops.
 *   **Manual Hotspot Credentials Override:** Manually specify SSID, password, and interface name (`wlan0`, `ap0`) if Android system restrictions prevent Open Headunit from reading local hotspot details automatically.
+*   **Static BSSID (WiFi Direct & Hotspot) (v3.5.0+):** Manually set static BSSID MAC addresses separately for WiFi Direct and Hotspot modes when system restrictions prevent auto-detection.
 *   **Select Bluetooth Adapter (v3.2.0+):** Choose the specific Bluetooth adapter/controller to use for the handshake. Useful for dual-Bluetooth head unit systems.
 *   **Manual Secondary Bluetooth Service (v3.2.0+):** Specify secondary Bluetooth service parameters when integrating with proprietary dual-radio automotive boards.
-*   **Keep Dummy VPN:** Keeps a local dummy VPN running during wireless sessions to prevent Android from routing AAP traffic over cellular data.
+*   **Keep Dummy VPN:** Keeps a local dummy VPN running during wireless sessions to prevent Android from routing AAP traffic over cellular data (released automatically once connected on modern AA versions).
 *   **External Bluetooth (ZBT Transport) (v3.4.0+):** Carries Native AA Bluetooth handshakes directly over the head unit's proprietary Bluetooth module via the vendor daemon, enabling Native AA on hardware where Android cannot reach the Bluetooth controller directly.
+*   **FYT External Bluetooth Module Transport (BLINK / DUDUAUTO) (v3.5.0+):** Connects through FYT's external Bluetooth module relay (`/dev/auto_serial`). Designed for FYT/DUDUOS units where Bluetooth calls stay on the vehicle module. Requires root access on restricted firmware and disabling the stock Car Link app (`pm disable-user com.syu.carlink`).
+*   **Re-measure Bluetooth Wake (v3.5.0+):** Re-evaluates whether cycling the unit's Bluetooth hands-free link to wake Android Auto is safe or destructive, unblocking auto-wake if it was previously held back.
+*   **Keep Phone's Media Audio over USB (v3.5.0+):** Prevents Android Auto from disabling the phone's Bluetooth Media audio sink during wired USB sessions, ensuring calls and music can route through vehicle speakers.
 *   **Connection Status Pill (v3.4.0+):** Live status pill on the home screen displaying current Native AA connection states, diagnostics (such as Wi-Fi radio off warnings), and auto-connect countdowns.
 *   **Driver Selection (v3.4.0+):** Manages phone connection priority when multiple paired Bluetooth phones enter the vehicle simultaneously:
     *   **Disabled:** Connects to the first responding device.
@@ -134,6 +144,8 @@ Manually adjust Top, Bottom, Left, Right margins (0 to 500px). **Crucial for bug
 ### Resolution & DPI
 *   **Resolution:** 480p up to **2160p (4K)** (H.265 required for 1440p+).
 *   **DPI:** Controls the size of icons/text. Set to `0` for Auto.
+*   **Override Minimum Density Floor (v3.5.0+):** In the DPI subscreen, allows forcing high DPI values even if the resulting canvas falls below Android Auto's standard 748x450 dp minimum floor (or below 730 dp in portrait orientation where Google Maps might otherwise ignore touches).
+*   **Dynamic 720p Fallback (v3.5.0+):** Automatically falls back to 720p @ 30 FPS when the Wi-Fi link is too slow or constrained to 2.4 GHz, avoiding black screens and video frame drops.
 
 ### Video Codec & Performance
 *   **Video Codec:** Auto, H.264 (Standard), or H.265 (Better quality). 
@@ -168,6 +180,7 @@ Customize the loading screen that appears while Android Auto is initializing:
 
 ### Application Theme (UI)
 Choose how the app interface itself looks:
+*   **Automatic (System) (v3.5.0+):** Automatically follows Android's system-wide dark mode setting.
 *   **Clear / Dark / Extreme Dark:** Static themes.
 *   **Auto (Time / GPS):** Switches based on sunrise/sunset.
 *   **Light Sensor / Screen Brightness:** Switches based on hardware ambient light or system brightness. Includes a configurable **Threshold Slider**.
@@ -206,6 +219,7 @@ Route Android Auto audio channels independently to specific Android system audio
     *   **Higher (4x-8x):** Less stuttering on unstable WiFi connections.
 *   **Audio Queue Capacity:** Limits the number of audio chunks waiting to be processed. Prevents audio from drifting further behind when the network is slow (Backpressure).
 *   **Audio Sink Health Monitor (v3.4.0+):** Real-time buffer telemetry that dynamically deepens buffer capacity when underruns occur to avoid audio stutter.
+*   **Use AAudio Output (Experimental) (v3.5.0+):** Utilizes the Android NDK AAudio high-performance, low-latency audio rendering architecture on Android 8.0+ (API 26+) instead of standard Java AudioTrack. Automatically falls back to AudioTrack if unavailable on the device.
 
 ### Media Integration (v2.2.0+)
 *   **Sync Media Session AA Metadata:** Mirrors the phone's "Now Playing" information (Title, Artist, Duration, Album Art) to the tablet's system media session and media notification. Useful for showing current track info on system dashboards or lock screens.
@@ -230,13 +244,21 @@ Route Android Auto audio channels independently to specific Android system audio
 *   **Hide Battery Level:** Option to hide the phone battery level indicator.
 
 
-## More Features (v3.4.0+)
+## More Features (v3.4.0+ / v3.5.0+)
+
+### Car Launcher Mode (v3.5.0+)
+Integrate Open Headunit as the vehicle's default Android launcher:
+*   **Use as Car Launcher:** Registers Open Headunit as a Home screen app (`CarLauncherAlias`). Pressing the vehicle or head unit's physical or on-screen Home button instantly brings up Open Headunit instead of the OEM launcher.
+*   **Default Home App:** Shows whether Open Headunit is actively set as the system's default Home app, with a one-tap shortcut to the system default launcher chooser.
+*   **Integrated App Drawer:** Built-in application launcher drawer directly on the home screen to easily start other installed apps without exiting Open Headunit.
 
 ### Floating Launcher Overlay Button
 Displays a persistent, draggable floating button overlay (`TYPE_APPLICATION_OVERLAY`) over Android Auto projection, allowing drivers to quickly jump back to their car's original or custom Android launcher with a single tap:
 *   **Show Floating Launcher Button:** Toggles the overlay on or off (requires granting the "Display over other apps" permission).
+*   **Connection Status Indicator (v3.5.0+):** When enabled, the button automatically fades to the **Disconnected Opacity** when no phone is connected, and smoothly fades to full **Opacity** while a phone is connected. At 0% disconnected opacity, the button becomes completely invisible and lets taps pass straight through to underlying controls.
 *   **Button Size:** Adjust button dimensions (from compact 32dp up to large 120dp).
-*   **Opacity:** Configure button transparency (10% to 100%) so it remains unobtrusive during navigation.
+*   **Opacity:** Configure button transparency while connected (10% to 100%).
+*   **Disconnected Opacity (v3.5.0+):** Configure button transparency when disconnected (0% to 100%).
 *   **Position X / Y:** Customize horizontal and vertical resting screen coordinates.
 
 ### Android Auto Exit Action (v3.4.0+)
@@ -254,6 +276,7 @@ Fully supported for Android 8.0+. Allows you to keep Android Auto visible in a s
 ### Multi-Option Exit Dialog
 Triggered via the back button or a **2-finger edge gesture** (swipe from left). Offers quick access to:
 *   **Stop Connection** (Red icon)
+*   **End Session, Stay Ready (v3.5.0+):** Terminates the projection session but keeps the WiFi Direct network armed and alive so the phone can reconnect automatically on its own.
 *   **Enter PiP**
 *   **Move to Background** (Home icon)
 
@@ -261,7 +284,7 @@ Triggered via the back button or a **2-finger edge gesture** (swipe from left). 
 ## Backup & Reset (v3.0.0+)
 
 Allows you to backup, restore, or clear your application settings configuration:
-*   **Export Settings:** Exports your current configuration to a JSON file in your device's storage.
+*   **Export Settings:** Exports your current configuration to a JSON file in your device's storage. Sensitive credentials (Wi-Fi passwords, BSSID overrides) are securely redacted.
 *   **Import Settings:** Restores configurations from a previously exported JSON file. (Note: Restoring settings that impact the video or audio projection layer will automatically trigger a session restart).
 *   **Reset Settings:** Clears all custom configurations, cached data, and auto-connection states, reverting the app to factory defaults.
 
@@ -278,9 +301,15 @@ Allows you to backup, restore, or clear your application settings configuration:
 *   **Copy Logs to Clipboard (v3.4.0+):** Directly copy recorded logs to the clipboard with memory safety checks (capped for Android 4 Binder safety) for fast bug reporting.
 *   **Export Logs:** Save logs to a public folder to share with developers.
 
-### Show Performance Overlay (v3.4.0+)
-Displays a real-time overlay during projection showing current FPS, video throughput/bitrate, and decoder latency:
-*   **Overlay Position:** Place the overlay in the **Left** or **Right** top corner, useful when vehicle status bars or overlays obstruct one corner.
+### Performance Overlay Sub-Screen (v3.5.0+)
+Open Headunit provides a dedicated sub-screen to customize real-time diagnostics overlay during projection:
+*   **Show Performance Overlay:** Master toggle to show or hide the overlay.
+*   **Overlay Position:** Place the overlay in the **Top-Left** or **Top-Right** screen corner.
+*   **Selectable Telemetry Lines (v3.5.0+):** Independently enable or disable specific metric lines:
+    *   **FPS:** Current video decoding and rendering frame rate.
+    *   **CPU:** Head unit application and system processor utilization.
+    *   **Temperature:** Hardware temperature sensor telemetry (TEMP).
+    *   **Frame Age:** Render latency and frame arrival time delta (FRAME).
 
 ### Use Native SSL
 Uses native OpenSSL for significantly better performance on older chipsets. Mandatory for Android 15+.

@@ -5,6 +5,19 @@ description: Help us translate Open Headunit into your language.
 
 Help us make Open Headunit accessible to everyone by contributing translations!
 
+## Supported Languages (v3.5.0+)
+Open Headunit currently includes translations for over 20 languages, with 5 newly added in **v3.5.0**:
+- 🇨🇳 **Simplified Chinese** (`values-zh-rCN`) *(New in 3.5.0)*
+- 🇮🇩 **Indonesian** (`values-in`) *(New in 3.5.0)*
+- 🇮🇳 **Hindi** (`values-hi`) *(New in 3.5.0)*
+- 🇹🇭 **Thai** (`values-th`) *(New in 3.5.0)*
+- 🇵🇹 **European Portuguese** (`values-pt-rPT`) *(New in 3.5.0)*
+- 🇧🇷 Brazilian Portuguese (`values-pt-rBR`)
+- 🇩🇪 German (`values-de`), 🇫🇷 French (`values-fr`), 🇪🇸 Spanish (`values-es`), 🇮🇹 Italian (`values-it`)
+- 🇳🇱 Dutch (`values-nl`), 🇵🇱 Polish (`values-pl`), 🇷🇺 Russian (`values-ru`), 🇺🇦 Ukrainian (`values-uk`)
+- 🇯🇵 Japanese (`values-ja`), 🇰🇷 Korean (`values-ko`), 🇹🇼 Traditional Chinese (`values-zh-rTW`), 🇻🇳 Vietnamese (`values-vi`)
+- 🇸🇦 Arabic (`values-ar`), 🇹🇷 Turkish (`values-tr`), 🇭🇺 Hungarian (`values-hu`), 🇨🇿 Czech (`values-cs`), 🇬🇪 Georgian (`values-ka`), 🇷🇴 Romanian (`values-ro`)
+
 ## How to Contribute
 
 Translating the app is straightforward. You don't need to be a developer.

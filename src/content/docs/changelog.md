@@ -3,6 +3,44 @@ title: Changelog
 description: Keep track of the latest changes and improvements in Open Headunit.
 ---
 
+## v.3.5.0
+- **Car Launcher Mode & App Drawer:**
+  - **Use as Car Launcher:** Option to register Open Headunit as the vehicle's Android Home launcher (`CarLauncherAlias`), automatically launching when the physical or virtual Home button is pressed without requiring background start workarounds. Includes role prompt management and status display.
+  - **Integrated App Drawer:** Built-in application drawer directly accessible from the home screen to launch other installed automotive apps (thanks to @amp3r1).
+- **Native Wireless Android Auto & Network Resilience:**
+  - **WiFi Direct Group Reuse & Fast Reconnect:** Intelligently reconnects to existing WiFi Direct networks without rebuilding the P2P group (~1.1s reconnects) while preventing 15-minute phone reconnect loops through TCP `ConnectionRejection` responses on stale endpoints.
+  - **WiFi Direct Credentials & Identity Management:** View active credentials (SSID, passphrase, BSSID) via the new "Network offered to your phone" dialog. On Android 10+ (API 29+), set custom network names and passwords with automatic SSID rotation to prevent phone cache conflicts.
+  - **FYT External Bluetooth Module (BLINK / DUDUAUTO):** Native support for FYT/DUDUOS head units with external Bluetooth modules communicating via `/dev/auto_serial` (thanks to @dohun0310). Enables native hands-free calls through vehicle hardware while Open Headunit handles Android Auto.
+  - **Bluetooth Wake Re-measurement:** One-tap tool to re-evaluate the Bluetooth wake verdict if hands-free link cycling was previously deemed destructive.
+  - **Low-Latency Wi-Fi & Station Stand-Down:** Requests system low-latency Wi-Fi mode during projection and prevents head unit Wi-Fi from roaming back to home networks mid-drive (thanks to @emotionbug).
+  - **BSSID Recovery via IPv6 EUI-64 & Static P2P BSSID:** Automatic fallback to IPv6 EUI-64 hardware MAC calculation when BSSID cannot be read via standard APIs, plus a dedicated manual static BSSID entry for WiFi Direct.
+- **Audio & Microphone Enhancements:**
+  - **Experimental AAudio Output Backend:** Optional high-performance, low-latency audio rendering using the Android NDK AAudio API (Android 8.0+ / API 26+) alongside standard AudioTrack (thanks to @emotionbug).
+  - **Audio Pipeline Hardening:** Honored hardware minimum buffer sizing, smoothed PCM stream transitions, isolated audio capture sessions, bounded uplink flow control, and resolved audio stutter on Mgear Mstick4 dongles (thanks to @emotionbug).
+  - **USB Keep Phone Media Audio:** Option to prevent Android Auto from forcibly turning off the phone's Bluetooth Media audio sink during wired USB sessions.
+- **Dedicated Performance Overlay Settings Screen:**
+  - Moved overlay configuration into a dedicated settings sub-screen. Drivers can now selectively enable or disable individual telemetry lines: **FPS**, **CPU**, **Temperature** (TEMP), and **Frame Age / Render Latency** (FRAME), in addition to corner positioning (Top-Left / Top-Right).
+- **DPI, Video & Display Improvements:**
+  - **DPI Minimum Floor Override:** Added an override setting in DPI configuration for displays requiring custom densities that fall below Android Auto's standard 748x450 dp minimum canvas floor.
+  - **Portrait Canvas Safety:** Added touch and layout protections for tall portrait automotive displays (preventing Google Maps canvas collapse under 730 dp).
+  - **Dynamic 720p Link Fallback:** Automatic dynamic resolution fallback to 720p @ 30 FPS when operating on degraded or 2.4 GHz wireless links to prevent video stutter.
+  - **Display Lifecycle Stability:** Isolated video decoder workers, retired fragile activity-owned surfaces, and ensured video restoration after screen-off wake in Texture mode (thanks to @emotionbug).
+- **Floating Button & Exit Actions:**
+  - **Connection Status Indicator Mode:** Floating overlay button can now reflect connection state, fading between configured opacity when connected and disconnected opacity (or hiding completely at 0% to let touches pass through) (thanks to @Sesam17).
+  - **End Session & Stay Ready:** New exit action and automation intent (`ACTION_END_SESSION_STAY_ARMED`) to disconnect projection while keeping the WiFi Direct group active for seamless reconnection.
+- **General & Theming:**
+  - **Check for Updates:** On-demand update check button in General Settings, with direct APK installation on legacy Android versions below 5.0.
+  - **Automatic (System) Dark Mode:** Added option for theme to dynamically follow Android's system-wide dark mode setting (thanks to @MohmmadQunibi).
+  - **Home Screen Visual Feedback:** Non-selected connection modes (USB, Wireless, Self) are cleanly grayed out while an active connection is established (thanks to @amp3r1).
+- **Expanded Localization:**
+  - Added 5 new languages: Simplified Chinese 🇨🇳, Indonesian 🇮🇩, Hindi 🇮🇳, Thai 🇹🇭, European Portuguese 🇵🇹.
+- **Self Mode & Keymap Refinements:**
+  - Self Mode now releases the dummy VPN immediately once the session starts (and bypasses it entirely for Android Auto 17.4+).
+  - Media buttons and lockscreen widgets are preserved for the phone's native player in Self Mode (thanks to @Duzttt).
+  - Hardware letter keys can now be forwarded to Android Auto, and Night Mode toggle key has its own keymap binding (thanks to @Duzttt).
+- **Automation:**
+  - Restored dropped legacy automation actions (`ACTION_REFRESH_SENSORS`, `ACTION_RESTART_AUDIO`, `ACTION_RAISE_PROJECTION`) and resolved race conditions between rapid Headunit Server connections.
+
 ## v.3.4.0
 - **Audio Sink Redesign & Dynamic Buffer Management:** Introduced an intelligent audio sink monitor (`AudioSinkHealthMonitor`) that measures queue depth and latency in real-time, automatically deepening buffers upon underrun to eliminate stutter and audio drift while preserving low latency (thanks to @o-jcardenass).
 - **Dedicated Video Transport Thread & Flow Control:** Decoupled video packet processing onto its own high-priority transport thread. Video ACKs now drive responsive TCP flow-control, preventing media packet starvation and reducing wireless stutter (thanks to @o-jcardenass).
