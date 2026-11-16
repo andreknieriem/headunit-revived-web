@@ -3,6 +3,50 @@ title: Changelog
 description: Keep track of the latest changes and improvements in Open Headunit.
 ---
 
+## v.4.0.0
+- **New Home Screen & Settings:**
+  - **New Homescreen:** Driver bar and a smart main button, favorites under the card on 16:9 units, drawer tabs for shortcuts, and a status pill that hides during a session (thanks to @andrecuellar).
+  - **Home Widgets:** A separate switch for the widgets, and a panel opacity slider.
+  - **Settings Redesign:** The screen moves to Material 3 with a blue accent (thanks to @andrecuellar).
+  - **Help on Every Setting:** A (?) after a row's name opens its help text, and search also matches the help.
+  - **Sections Ordered by Use:** General comes first, UI joins Theming, and Reset joins Backup. In landscape, the section rail folds to its icons.
+  - **One Bluetooth Choice:** The Native AA Bluetooth routes are one row, **Bluetooth your phone pairs with**, in one Bluetooth group under Wireless Connection.
+  - **Setup Wizard:** Tests the decoder before it recommends settings (thanks to @andrecuellar).
+  - **Status Pill:** Stops saying Android Auto is starting when nothing is (thanks to @andrecuellar).
+  - **Fake Speed Removed:** The switch did nothing (thanks to @teodortomas).
+- **Gestures, Night Overlay & Device Settings:**
+  - **Night Overlay & Gesture Settings:** New settings, with ILL+ calibration for the car_mode signal (thanks to @Anton111111).
+  - **Two-Finger Gestures:** Kept off Android Auto, with edge taps, a two-finger swipe down, a dimmer and more overlay settings (thanks to @o-jcardenass and @Anton111111).
+  - **Device-Specific Settings:** Support for Adayo (Haval) head units (thanks to @Anton111111).
+  - **Exit Dialog Scaling:** The exit dialog has its own scale (thanks to @Anton111111).
+- **Native Wireless Android Auto & Network Resilience:**
+  - **Faster Native AA:** Native AA connects faster.
+  - **Bluetooth Relay (ESP32):** Native Mode can run its Bluetooth handshake through an original ESP32 (thanks to @kendrickkim).
+  - **ZJ Bluetooth Socket:** Carries the handshake on Unisoc units with `/dev/socket/zj_bt_socket` (thanks to @justme-justus).
+  - **HCT Bluetooth Bridges:** Supports confirmed bridges without root, and keeps owned WPP channels across a projection Exit (thanks to @emotionbug).
+  - **WiFi Direct Recovery:** Detects a wedged P2P stack and offers a WiFi restart, and remembers a unit that refuses every banded group (thanks to @mark-alexander-hub).
+  - **Wi-Fi Scan Pause:** Optional pause of automatic searches during wireless sessions with Shizuku (thanks to @emotionbug).
+  - **Hotspot Auto-Enable:** Starts tethering once, so it no longer tears down its own access point (thanks to @Duzttt).
+  - **Bluetooth Auto-Disconnect:** Ends the session when the phone closes the held channel (thanks to @mohammed-just).
+  - **Bluetooth Robustness:** Opens on units without a Bluetooth manager, checks ZBT reachability without activating the module, and applies the XYAuto media policy during wireless projection (thanks to @emotionbug).
+- **USB:**
+  - **Permission Dialog:** Stops the dialog that came back on every connect, lets a plug-in leave the phone alone, and recovers a lost link.
+  - **Dongles:** Resolves dongle AOA switching.
+- **Automation:**
+  - **New Commands:** End the session when the charger is removed, turn the screen off and on, and connect a phone by name or MAC.
+- **Video, Audio & Protocol:**
+  - **Bundled FFmpeg:** Adds H.264 support, with less decoder polling and safer recovery (thanks to @emotionbug).
+  - **Projection:** Keeps the decoder through a short cover (thanks to @andrecuellar), and fills the screen with a SurfaceView below Android 7.
+  - **Display:** Automatic DPI sizes to the panel, and system insets are respected (insets thanks to @emotionbug).
+  - **Audio:** Less renderer work, independent music correction, and steady microphone ownership (thanks to @emotionbug). Tap a channel's percentage to type a value, with a ceiling of 250% (thanks to @teodortomas).
+  - **AAP:** Sends one version request over TCP, and keeps media and navigation updates off the receive path with frame boundaries preserved during handshake (thanks to @emotionbug).
+- **Older Android & Other:**
+  - **Android 4.x:** GPS location resends and Self-ADB stay compatible (thanks to @emotionbug), with crash fixes for ROMs without `Activity.isDestroyed` and for the WiFi restart switch and OEM app dialog on Android 4.2.
+  - **Performance Overlay:** Shows the head unit's battery, free memory and WiFi signal.
+  - **Updates:** Offers only a release whose APK is uploaded.
+  - **Logs:** Captures are named `OHU_Log_` instead of `HUR_Log_` (thanks to @teodortomas).
+  - **Translations:** Every locale rewritten against Android's own translations, and the Wi-Fi scan and Bluetooth relay screens translated.
+
 ## v.3.5.0
 - **Car Launcher Mode & App Drawer:**
   - **Use as Car Launcher:** Option to register Open Headunit as the vehicle's Android Home launcher (`CarLauncherAlias`), automatically launching when the physical or virtual Home button is pressed without requiring background start workarounds. Includes role prompt management and status display.
@@ -107,7 +151,7 @@ description: Keep track of the latest changes and improvements in Open Headunit.
 
 ## v.3.2.0
 - **App Rebranding:** Renamed project from *Headunit Revived* to **Open Headunit** while maintaining package ID `com.andrerinas.headunitrevived` for seamless Play Store updates.
-- **Android Auto 17.4+ Compatibility:** On Android Auto 17.4+, Wireless Mode (including Wireless Helper) and Self-Mode require the Headunit Server (TCP 5277) to be running on the phone.
+- **Android Auto 17.4+ Compatibility:** Updated connection workflow. On Android Auto 17.4+, Wireless Mode (including Wireless Helper) and Self-Mode require the Headunit Server (TCP 5277) to be running on the phone.
 - **Theming & Customization:** Added a dedicated **Theming** settings section and **Customization** menu with support for choosing a custom Home Screen Background Image.
 - **HUD Mode (Horizontal Flip):** Added HUD Mode setting to flip the display horizontally for windshield reflection projection (requires TextureView or GLES20 view mode).
 - **Bluetooth Adapter Selection:** Added Bluetooth Adapter selection setting to pick specific Bluetooth controllers on dual-Bluetooth head units.
@@ -168,14 +212,14 @@ description: Keep track of the latest changes and improvements in Open Headunit.
 - **Wireless UI Refresh:** Modernized settings with segmented button selectors for wireless strategies and Nearby modes.
 
 ## v.2.2.2
-- **Audio Routing:** Added support for **Separate Audio Streams**. This allows independent volume control for Media, Assistant, and Navigation.
+- **Audio Routing:** Added support for **Separate Audio Streams**. This allows independent volume control for Media, Assistant, and Navigation (thanks to @Anton111111).
 - **USB Stability:** Fixed an issue where the Android USB system prompt wouldn't appear. The prompt is now decoupled from Auto-Start behavior and can be toggled via the "Listen for USB Devices" setting.
 - **Voice Quality:** Extended microphone debugging and added support for **NoiseSuppressor**, **AutomaticGainControl**, and **AcousticEchoCanceler** (hardware-dependent).
 - **Adaptive UI:** Implemented dynamic rescale and UpdateUI logic for devices that report incorrect navigation bar dimensions.
 - **Connectivity:** Fixed exit intent handling and improved steering wheel control compatibility across more devices.
-- **Day/Night Fix:** Resolved a bug in Auto-Night mode affecting users in the UK and other specific timezones.
+- **Day/Night Fix:** Resolved a bug in Auto-Night mode affecting users in the UK and other specific timezones (thanks to @BinarySimple17).
 - **WiFi Auto-Start:** Added "Auto-start on WiFi" setting. Automatically connect when a specific WiFi SSID is detected.
-- **H.265 Optimization:** Implemented dynamic video buffer sizing (2MB for 1080p, 8MB for 4K) to balance stability and performance.
+- **H.265 Optimization:** Implemented dynamic video buffer sizing. Uses 2MB for 1080p and 8MB for 4K to balance stability and performance.
 
 
 ## v.2.2.1
@@ -236,50 +280,48 @@ description: Keep track of the latest changes and improvements in Open Headunit.
 
 ## v.2.0.1
 - **Fixed Android Auto 16.4 Compatibility:** Full support for the latest Android Auto updates (Intent/Receiver fix).
-- **Fixed Multiple Volume Sliders:** Resolved an issue on modern devices (e.g. Pixel 9) where multiple volume sliders would appear in the system menu.
 - **Improved Media Controls (SWC):** Enhanced support for steering wheel controls and automation apps (like MacroDroid). Added MediaSession callbacks to directly forward play, pause, and skip commands.
+- **Fixed Multiple Volume Sliders:** Resolved an issue on modern devices (e.g. Pixel 9) where multiple volume sliders would appear in the system menu.
 - **Improved Wi-Fi Direct Reliability:** Implemented a recursive discovery loop and "Ping Handoff" logic for more stable wireless connections.
 - **Sauberer Shutdown:** Fixed an issue where the AA "Exit" button wouldn't fully terminate the wireless session and prevented unexpected disconnects when re-opening the app.
 - **Added Romanian Translation:** Full support for the Romanian language (thanks to @LeeWiu).
 - **Self Mode Fix:** Enhanced loopback connection using Network ID 0 for reliable offline startup.
-- **Merged PR #189:** Navigation message handling.
-- **Merged PR #215:** USB reconnect race and stale dongle data fix.
-- **Merged PR #205:** Wireless dongle disconnect fix.
-- **Merged PR #216:** Bluetooth SCO microphone support.
 
 ## v.2.0.0
 - **Native Wi-Fi Direct (P2P) Support:** Connect your phone to the headunit without a shared network or hotspot.
 - **Refactored Connection Core:** Complete rewrite of internal handling using the new **CommManager**. Improved stability and faster handshakes.
-- **Enhanced Fullscreen Logic:** Choose between **Immersive**, **Status Only**, or **Normal** view modes.
+- **Enhanced Fullscreen Logic:** Choose between **Immersive** (hide all), **Status Only** (keep navigation bars), or **Normal** view modes.
 - **Auto-Optimization Wizard:** Automatically recommends the best Resolution, DPI, and Codec for your specific hardware.
 - **Early MediaSession Initialization:** Resolved audio routing issues ensuring sound plays through the headunit.
 - **GPS Speed Fix:** Accurate speed reporting by correcting internal unit conversions.
 - **New Logging System:** Integrated log level control and file capture for easier debugging.
 
 ## v.1.15.1
-- **Auto-Optimization Wizard:** Recommended settings for Resolution, DPI, and Codec.
+- **Auto-Optimization Wizard:** Added a setup wizard to recommend the best hardware-based settings.
 - **Self Mode Offline Fix:** Network ID 0 fix for reliable offline startup.
-- **Improved Audio Routing:** Proactive audio focus requests via early MediaSession.
-- **GPS Speed Fix:** Corrected knots to mm/s conversion.
+- **Improved Audio Routing:** Enhanced reliability by initializing MediaSession earlier.
+- **GPS Speed Fix:** Corrected knots to mm/s conversion for accurate speed.
 
 ## v.1.15.0
 - **Arabic Language Support:** Added full support for the Arabic language.
 - **Day/Night Mode Intent:** New intent for manually setting maps theme.
-- **Legacy UI Fixes:** Improved fullscreen support on Android 4.1 - 4.4.
+- **Legacy UI Fixes:** New window flags for better fullscreen support on Android 4.1 - 4.4.
 - **System Navigation Provider:** Registered OpenHU as an official navigation app.
-- **LegacyOptimizer:** Performance improvements for single-core CPUs.
+- **LegacyOptimizer:** Performance improvements for single-core CPUs on older devices.
 
 ## v.1.14.3
-- **App Shortcuts:** Quick Connect/Disconnect compatible with Samsung Routines.
-- **Stability:** Fixed app freezes by improving internal data handling.
+- **App Shortcuts:** Added shortcuts for quick Connect/Disconnect.
+- **Navigation Provider:** Registered as an official system navigation provider.
+- **App Freeze Fix:** Optimized memory hygiene and FIFO handling.
 
 ## v.1.14.2
-- **Crash Fix:** Resolved SuperNotCalledException in MainActivity.
-- **Exit Logic:** Fixed notification and exit button issues.
+- **Crash Fix:** Resolved `SuperNotCalledException` in MainActivity.
+- **Exit Logic:** Fixed issue where notification/exit buttons wouldn't close the app.
 
 ## v.1.14.1
-- **USB Auto-Connect:** Behaviour like a native headunit.
-- **USB Soft-Reset:** Recovery from USB stalls without replugging.
-- **Audio Overhaul:** Major routing improvements via MediaSession.
-- **Task Switching:** Music continues in background; re-opening returns to projection.
-- **Key-Sniffer:** Enhanced debugger for steering wheel intents.
+- **USB Auto-Connect:** Integrated into "Auto-Connect Last Session".
+- **USB Soft-Reset:** Automatic recovery from USB stalls without replugging.
+- **Audio Overhaul:** Major focus and routing improvements via MediaSession.
+- **Task Switching:** Leaving the app no longer breaks the connection.
+- **Key-Sniffer:** Enhanced debugger for steering wheel and proprietary intents.
+- **Navigation Registration:** OpenHU recognized as a navigation provider.
