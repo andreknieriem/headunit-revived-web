@@ -22,6 +22,7 @@ Android Head Units use a vast variety of processors (SoCs). Some work perfectly 
 | BYD Yuan Plus (China)                                   | -                        | Landscape or Portrait | Connection mode: Phone Hotspot, Res: 1080p, DPI: 220 (for the 15.6 inches screen models), Video-Codec H264, 60FPS, Fullscreen: off + Keep status bar (to show AC controls and car status info) | 
 | Ownice K7 (TS10 Based Headunit with Unisoc uis7862 CPU) | 10                       | Landscape             | Res: 720p, DPI: 210 (personal pref), View-Mode: Gles20, Surface, Video-Codec H265, 30FPS (personal pref - save data/battery), Fullscreen: ON with hide status bar.                             |
 | PX5 Headunit (Rockchip rk3368 CPU)                      | 10                       | Landscape             | Res: 720p, DPI: 175 (personal pref), View-Mode: Gles20, Surface, Video-Codec H265, 30FPS (personal pref - save data/battery), Fullscreen: ON with hide status bar.                             |
+| Geely Monjaro 2024 (ECARX KX11, Qualcomm SA8155, 1920x720) | 9                     | Landscape             | Wireless Mode: Native (Wi-Fi Direct). Install via ADB (`#*32279` engineering menu); if Wi-Fi is factory-disabled, enable with `adb root` + `setprop persist.service.wifi.ipcp false` + reboot. Re-pair Bluetooth via Android Auto -> "Connect a car" and exclude AA/Play Services from any phone VPN. [Setup guide (RU)](https://github.com/skygnom/monjaro-android-auto) |
 
 ## Troubleshooting Tips
 ### Black Screen but Audio works
