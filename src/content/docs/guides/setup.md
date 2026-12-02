@@ -30,4 +30,5 @@ When you open the app for the first time:
 Choose your preferred connection method:
 - [Wired USB](/guides/wired) (Recommended for stability)
 - [Wireless](/guides/wireless) (Advanced)
+- [Apple CarPlay](/guides/carplay) (USB Dongle, Native Wired USB & Wireless)
 - [Selfmode](/guides/setup) (Running Android Auto on the same device)

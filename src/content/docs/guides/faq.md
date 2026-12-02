@@ -12,7 +12,7 @@ description: Common questions about Open Headunit.
 The app requires a Head Unit running **Android 4.1 (Jelly Bean)** or higher. For best performance, especially with wireless projection, **Android 9.0+** is recommended.
 
 ### Does this work with Apple CarPlay?
-**No.** This application effectively emulates an Android Auto receiver unit. It only supports Android phones via the Android Auto protocol.
+**Yes.** Open Headunit supports **Apple CarPlay** via USB CarPlay dongles as well as **Native Wired USB** and **Native Wireless CarPlay** (experimental, requires a user-supplied MFi identity). See the [Apple CarPlay Guide](/guides/carplay/) for requirements, setup steps, and troubleshooting.
 
 ## Setup & Configuration
 
