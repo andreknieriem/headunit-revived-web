@@ -3,6 +3,37 @@ title: Changelog
 description: Keep track of the latest changes and improvements in Open Headunit.
 ---
 
+## v.4.1.0
+- **Second Screen & Display:**
+  - **Second Screen:** Offer Android Auto a second display and send its picture to an Android display, the network, a USB adapter, or an RTP receiver (thanks to @o-jcardenass and @andreanicoletto).
+  - **System Bar Color:** Set a custom system bar color with an RGB picker and automatic icon contrast (thanks to @V-Ad).
+  - **Hide the Exit Button:** Option to hide Android Auto's return-to-car arrow (`NATIVE_UI_AFFORDANCE`) on GAL 5.0+ (#1364).
+  - **Smart Layout & Orientation:** Pick the Android Auto layout first, then a text size, and send a density that keeps that layout (thanks to @o-jcardenass). Reconnect in the remembered shape and redraw instead of stretching when the screen turns (thanks to @tamer1an).
+  - **Fullscreen & Banners:** Keep fullscreen active on Android < 11 so volume overlays no longer pull down the status bar (#1257). Only show the "Do you see the Android Auto screen?" banner after renderer changes/fallbacks and auto-dismiss it after 10 seconds (#1324).
+  - **Splash Screen & FYT:** Dark default splash screen background on older Android versions without system dark mode (#808). Keep the head unit's Bluetooth call bar off the projection on FYT units (thanks to @o-jcardenass).
+- **Locked Screen, Night Overlay & Gestures:**
+  - **Show over Lock Screen:** Show map and directions while locked, with no input to the phone (thanks to @DukeShank).
+  - **Night Overlay while Locked & Media Gestures:** Give the next turn more room while navigation is active, add optional "Night overlay while locked" mode, and add opt-in two-finger media gestures (next/previous/play-pause) plus two-finger swipe to toggle between Night overlay and map (thanks to @DukeShank).
+- **Wireless, Native AA & Headunit Server:**
+  - **Ordered Phones List:** One ordered Phones list decides which phone wakes and connects (thanks to @o-jcardenass).
+  - **Local-Only Hotspot:** Start a local-only hotspot on Android 8 and later, with a setting to keep the system hotspot (thanks to @o-jcardenass). Tie access point restart proof to its BSSID and detect AP interfaces before the first station joins (thanks to @andreanicoletto).
+  - **Headunit Server & Staged Recovery:** Headunit Server asks which network the phone and unit share, waits on the phone's hotspot, scans for the hotspot first, shows network/band/signal on the main card, and offers optional automatic scan. Added staged wireless connection recovery.
+  - **Native AA Reliability:** Rejoin with the screen off and recover when the phone refuses the hands-free link (thanks to @tamer1an). Cycle the unit's Bluetooth radio when pokes at a dead link keep failing (thanks to @benzntech). Enable selected Bluetooth adapter before Native AA startup (thanks to @KingHavok). Fix legacy Android Auto Wi-Fi Direct bring-up (thanks to @luansagan-cell).
+- **USB & Dongles:**
+  - **USB Link Probing & Reconnects:** Probe an idle USB link with a GAL control ping before showing "Connection lost" during paused full-screen media (#1372, thanks to @emotionbug). Follow device re-enumeration during retries and abort `openDevice()` immediately if the device detached, fixing AAWireless Gen1 reconnect loops (#1299).
+  - **Dongle Support:** Match AAWireless adapters idling as `18D1:4EE1` (thanks to @PashaKagan), and add a wireless dongle display option for the home screen.
+- **Audio, Keys & Navigation:**
+  - **Volume & Speed-Dependent Volume:** Send volume buttons to the phone and add speed-dependent volume (thanks to @Megalodon-sharky).
+  - **Unified Keys & Steering Wheel Controls:** Unified key & volume routing, new "Do nothing" keymap action, media-session key learning, declared AA keycodes, double-send fix on car keys, and steering-wheel key support for Roadrover, Dynavin, Dongfeng, Topway, Ola S1, and QF K706 units (thanks to @o-jcardenass).
+  - **Share Navigation with Apps:** Opt-in "Share navigation with apps" setting (GitHub flavor only) to send turn-by-turn broadcasts to user-selected apps (thanks to @Oleg-rit).
+- **Video, Protocol & Device-Specific Fixes:**
+  - **Video Recovery:** Show late map frames immediately when wireless transfer exhausts the GAL pacing window (thanks to @o-jcardenass), show the newest decoded picture under load in bundled FFmpeg, and retire hardware/FFmpeg decoders asynchronously to prevent teardown races (thanks to @emotionbug).
+  - **GAL Protocol Versions:** Support multiple GAL protocol versions (1.6, 5.0, 5.1, 6.0, 6.1, thanks to @emotionbug) and move GAL compatibility mode to General (thanks to @o-jcardenass). Reject stale or late USB version replies.
+  - **Device-Specific (Lynk & Co 09):** Add Lynk & Co (09) Wi-Fi fix to bypass TBOX IPCP routing and enable internal Wi-Fi (thanks to @evgley).
+- **Home, Logging & Other:**
+  - **Home & Launcher:** Move All Apps button to sidebar in launcher mode, allow embedding the projection activity (thanks to @codepdbh), and fix Android 4.x crash when drawing the WiFi status line (thanks to @o-jcardenass).
+  - **Logging & Updates:** Keep an in-app ring buffer of recent `OPENHU` log lines appended to exported logs, and read update check versions from the APK filename instead of the tag name (thanks to @o-jcardenass).
+
 ## v.4.0.0
 - **New Home Screen & Settings:**
   - **New Homescreen:** Driver bar and a smart main button, favorites under the card on 16:9 units, drawer tabs for shortcuts, and a status pill that hides during a session (thanks to @andrecuellar).

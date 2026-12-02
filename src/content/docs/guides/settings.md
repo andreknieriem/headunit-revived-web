@@ -4,7 +4,7 @@ description: Detailed explanation of all configuration options in Open Headunit.
 ---
 
 Every configuration option in Open Headunit, in the order the app presents them. This page
-describes **v4.0.0**.
+describes **v4.1.0**.
 
 The `Since` column is the release an option first shipped in. If an option below is missing from
 your build, check that column first.
@@ -77,6 +77,7 @@ the condition goes away, and it is not a setting.
 | Detect plugged-in phones/AA dongles | 2.2.2 | Basic | USB mode | On | Lets Android offer Open Headunit when a phone or Android Auto dongle is plugged in, and remember your choice. Off: Android does not offer it, so use the USB button and answer a dialog each time. Earlier builds listed it in Auto-start settings. |
 | Use Native USB Driver | 3.1.0 | Advanced | Android 5.0+, USB mode | Off | Uses libusb for the USB data path instead of Android's USB accessory stack. Fixes instability and random disconnects on some units and cables. Note it still opens the device through Android, so permissions and enumeration are unchanged. |
 | Show Toast Messages | 3.2.0 | Advanced | always | On | Status popups on connect, disconnect and mode switching. |
+| GAL Compatibility Mode | 4.1.0 | Advanced | always | Auto | Selects the Android Auto GAL protocol version announced to the phone (supports 1.6, 5.0, 5.1, 6.0 and 6.1). Moved to General in 4.1.0 with clearer help text. |
 
 ## Wireless Connection
 
@@ -128,7 +129,8 @@ connecting.
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Auto-Enable Hotspot | 2.1.1 | Advanced | Hotspot transport | Off | Starts the hotspot automatically. Asks for the Modify system settings permission, then warns that it is experimental. Many head units refuse the call. |
+| Auto-Enable Hotspot | 2.1.1 | Advanced | Hotspot transport | Off | Starts the hotspot automatically. On Android 8 and later, uses a local-only hotspot by default; a companion setting lets you keep the system hotspot instead. Asks for the Modify system settings permission when using the system hotspot. |
+| Keep the system hotspot | 4.1.0 | Advanced | Android 8.0+, Hotspot transport | Off | Uses Android's system tethering hotspot instead of an app-managed local-only hotspot. |
 | Hotspot band | 3.3.0 | Basic | Hotspot transport | Auto | Auto asks for 5 GHz and falls back to 2.4 GHz. 2.4 GHz is reliable up to 720p, so pick 5 GHz only above that. |
 | 5 GHz channel | 3.3.1 | Basic | band is not 2.4 GHz only | Automatic | Pins the channel instead of letting the driver pick. Automatic, 36, 40, 44, 48, or 149. Replaces the 3.2.6 "P2P Legacy 5 GHz Upper Band" toggle, whose value became channel 149. |
 | Hotspot name (manual) | 3.0.0 | Basic | Hotspot transport | Auto | Only needed where Android refuses to report the hotspot's own name. Leave blank to read it automatically. |
@@ -168,7 +170,8 @@ own wireless settings on the phone. The option is here for when they do.
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Server Mode | 1.12.0 | Advanced | Headunit Server mode | — | **Manual:** you start the server on the phone yourself, from Android Auto's developer settings, "Start head unit server". **Auto:** this unit searches the network for a phone already running one, on port 5277. |
+| Server Mode | 1.12.0 | Advanced | Headunit Server mode | — | **Manual:** you start the server on the phone yourself, from Android Auto's developer settings, "Start head unit server". **Auto:** asks which network the phone and unit share, waits on the phone's hotspot if selected, and searches port 5277. |
+| Automatic WiFi scan | 4.1.0 | Advanced | Headunit Server mode | Off | Periodically scans for the configured phone hotspot to help slow head units join automatically. |
 | Auto-Enable Hotspot | 2.1.1 | Advanced | Server Mode is Auto | Off | Starts this device's hotspot while searching. Experimental. |
 
 ### Applies to more than one mode
@@ -191,6 +194,7 @@ connection priority and driver selection.
 | Preferred Phone | 3.4.0 | Advanced | Driver Selection is not Disabled | None | The phone the app picks first when more than one paired phone could be the driver. Only phones show in the list. |
 | Device to wake for wireless Android Auto | 3.3.1 | Basic | no Bluetooth module in use | Not set | Which phone this unit briefly connects to over Bluetooth to wake Android Auto up. **Separate from Auto-start on Bluetooth since 3.3.1**: before that, a completed handshake added the phone to the auto-start list whether or not you wanted it there. |
 | Wake every paired device | 3.3.1 | Basic | no device chosen above | On | With nothing chosen, connect briefly to every paired device in turn instead. |
+| Phones (ordered list) | 4.1.0 | Basic | Native mode, no Bluetooth module in use | Paired devices | One ordered list of paired phones that decides which phone wakes and connects first. Replaces the separate preferred-phone and wake-device choices. |
 | Bluetooth Adapter | 2.3.1 | Advanced | no Bluetooth module in use | bluetooth_manager | Which Bluetooth controller to use for the handshake. Only matters on dual-Bluetooth head units, which have to be told apart by system service name because their MAC addresses are masked. |
 | Re-measure the Bluetooth wake | 3.5.0 | Advanced | no Bluetooth module in use | — | To start wireless, the app can break this unit's hands-free link to the phone. The app tests once whether the link comes back. If it does not, the app stops doing this, and the row reads **Held back on this unit**. Tap to clear the result, so the app tests again at the next connection. Hands-free can drop for a moment during the test. The row also reads **Not measured yet** or **Safe on this unit**. |
 | Last phone connected through the module | 3.5.0 | Advanced | a Bluetooth module carries the link, and a phone is known | — | Read-only. Shows the last phone that connected through the module. |
@@ -212,6 +216,7 @@ connection priority and driver selection.
 | View mode | 1.2.0 | Basic | always | **TextureView** | Which rendering backend draws the projection. |
 | Forced Scale (Legacy Fix) | 2.2.0 | Advanced | View mode is SurfaceView | Off | Corrects scaling on some older devices. Only use it if the image looks distorted or shifted. Needs a reconnect. |
 | HUD Mode (Horizontal Flip) | 3.2.0 | Advanced | always | Off | Mirrors the picture horizontally for windshield reflection. Requires TextureView or GLES20; it does not work with SurfaceView. |
+| Second screen | 4.1.0 | Advanced | always | Off | Offers Android Auto a second display (such as an instrument cluster) and routes its picture to a secondary Android display, the network, a USB adapter, or an RTP receiver. |
 
 **Resolution:** Auto, 480p (800x480), 720p, 1080p, 1440p (2K), 2160p (4K). The list marks the
 resolution recommended for your panel, and flags anything 2560 pixels wide or more as high
@@ -257,6 +262,8 @@ the Android Auto monochrome option.
 | Music time correction | 4.0.0 | Basic | always | OHU | When music arrives a little too fast or too slow, the app plays it slightly faster or slower to keep its sound queue level. This row picks the method: OHU, WSOLA, Phase Vocoder, Phase Vocoder Short or Phase Gradient. The methods other than OHU add some delay and apply only to PCM music. Navigation, voice, system sounds and AAC always use OHU. Reconnect to apply. |
 | Audio Latency Multiplier | 2.2.0 | Advanced | always | **16x** | Size of the internal audio buffer, as one of 1x, 2x, 4x, 8x, 16x. 16x holds about 400 ms of sound, and 1x holds 25 ms. Lower means less lag and better voice commands; higher means less stuttering on an unstable link. |
 | Audio Queue Capacity (Backpressure) | 2.2.0 | Advanced | always | **50 chunks** | How many audio chunks may wait to be played before the app starts dropping them. Bounding this stops audio drifting further and further behind on a slow link. Choices are 10, 20, 50, or Unbounded. |
+| Send volume buttons to phone | 4.1.0 | Advanced | always | Off | Forwards hardware/steering-wheel volume button presses to the phone instead of adjusting only the head unit volume. |
+| Speed-dependent volume | 4.1.0 | Advanced | always | Off | Automatically adjusts playback volume based on vehicle/GPS speed. |
 
 **Pause Other Audio During Playback.** *Automatic* takes focus, then gives up permanently for this
 device if it notices that taking focus is what silenced the phone in the first place, which is what
@@ -284,6 +291,7 @@ memory. *Always* and *Never* do exactly what they say.
 | Gestures | 4.0.0 | Advanced | always | — | Opens the two-finger gestures screen. See its own section below. |
 | Enable Rotary Controller | 2.1.0 | Advanced | always | Off | Announces support for physical rotary knobs and wheels, iDrive style. Turn it off if your touch screen stops working correctly. |
 | Send Media Buttons To Android Auto | 3.2.4 | Advanced | always | Always | Whether steering wheel and hardware media buttons (play, pause, next, previous) reach Android Auto or stay with the head unit's own player. Always, Automatic, or Never. |
+| Show over lock screen | 4.1.0 | Advanced | always | Off | Displays the map and turn-by-turn directions while the device is locked, without sending touch input to the phone. |
 
 Only the media buttons are affected by that last row. Rotary controllers, the D-pad, Back and Enter
 always reach Android Auto.
@@ -294,6 +302,7 @@ always reach Android Auto.
 |---|---|---|---|---|---|
 | Use this unit's GPS in Android Auto | 1.0.0 | Basic | not Self-Mode-only | On | Android Auto takes the car's position from this unit, not from the phone. Turn it on when this unit has a GPS antenna with a better view of the sky than the phone. The app sends only a real GPS fix. If this unit loses its fix for a while, the phone uses its own location again. Applies at the next connection. |
 | Navigation notifications | 2.0.1 | Advanced | always | Off | Posts turn-by-turn directions and the current street as Android notifications. Intended for debugging. |
+| Share navigation with apps | 4.1.0 | Advanced | GitHub build only | Off | Opt-in setting that sends turn-by-turn navigation broadcasts to user-selected apps on the head unit. |
 
 Open Headunit also registers itself as a system navigation provider, which lets vehicle systems
 that look for one (BMW iDrive and similar) pick up directions for an instrument cluster or HUD.
@@ -309,6 +318,8 @@ That is not a setting; it is always on.
 | Hide the Clock | 3.3.0 | Advanced | always | Off | Asks Android Auto not to show its own clock. Use it when this unit already shows a clock. Applies at the next connection. |
 | Hide the Phone's Signal | 3.3.0 | Advanced | always | Off | Asks Android Auto not to show the phone's signal strength. Some newer Android Auto versions ignore this request. |
 | Hide the Phone's Battery Level | 3.3.0 | Advanced | always | Off | Asks Android Auto not to show the phone's battery level. Same caveat. |
+| Hide the Exit Button | 4.1.0 | Advanced | GAL 5.0+ | Off | Asks Android Auto to hide its return-to-car exit arrow (`NATIVE_UI_AFFORDANCE`). Applies at the next connection. |
+| System bar color | 4.1.0 | Advanced | always | Default | Sets a custom color for the Android system bars using an RGB picker with automatic icon contrast. |
 
 ## More Features
 
@@ -617,6 +628,8 @@ connected.
 | Widgets on the home screen | 4.0.0 | follows the favorite apps row until you first save it | Shows your widgets, their pages and the Add widget tile, when Open Headunit is your launcher. Off hides them and keeps them. |
 | Date and time on the home screen | 4.0.0 | Off | Shows the time and today's date at the top of the main button. |
 | GPS speed on the home screen | 4.0.0 | Off | Shows the speed that this unit's GPS reports, in km/h. It asks for the location permission. |
+| Wireless dongle display option | 4.1.0 | Off | Adds a dedicated wireless USB dongle display option on the home screen. |
+| Move All Apps button to sidebar | 4.1.0 | Off | Moves the All Apps launcher button into the sidebar when Open Headunit is used in launcher mode. |
 
 ## Display & text size
 
@@ -632,16 +645,16 @@ connected.
 Reached from *Settings, Input Settings*. Tap an action, then press the physical key you want to
 assign to it. The toolbar has a Reset.
 
-24 actions can be mapped: Soft Left, Soft Right, Back, D-pad Up, D-pad Down, D-pad Left, D-pad
+25 actions can be mapped: Soft Left, Soft Right, Back, D-pad Up, D-pad Down, D-pad Left, D-pad
 Right, D-pad Center, Media Play, Media Pause, Media Play/Pause, Media Next, Media Previous, Search,
-Call, End Call, Music, Nav, Night, Enter, Home, App Switch, Button A, Button B.
+Call, End Call, Music, Nav, Night, Enter, Home, App Switch, Button A, Button B, and **Do nothing** (4.1.0,
+which consumes a key without forwarding it). 4.1.0 also adds media-session key learning.
 
 Beyond this remapping, the app also listens for the proprietary broadcasts head unit vendors send
-for their own steering wheel and panel keys: 23 broadcast actions across about 13 vendor families
-(generic Android media button, Huayu/Hyundai, Geely/Flyme, ECARX, NWD, Microntek, Winca,
-FlyAudio/C3, IKeyClick, Eryanet/Eonon, BZ/Joying, Tencent QQMusicCar, Kuwo), plus a separate
-root-based channel for FYT UIS787x and UIS786x units. Those need no configuration; they are matched
-automatically.
+for their own steering wheel and panel keys: generic Android media button, Huayu/Hyundai, Geely/Flyme,
+ECARX, NWD, Microntek, Winca, FlyAudio/C3, IKeyClick, Eryanet/Eonon, BZ/Joying, Tencent QQMusicCar, Kuwo,
+Roadrover, Dynavin, Dongfeng, Topway, Ola S1, and QF K706, plus a separate root-based channel for FYT
+UIS787x and UIS786x units. Those need no configuration; they are matched automatically.
 
 ---
 
@@ -683,6 +696,8 @@ Android Auto while the dimmer is on. A new session starts with the dimmer off.
 | Show navigation | 4.0.0 | On | Shows the next turn on the night overlay. The line shows only while Android Auto sends route guidance. |
 | Show the playing track | 4.0.0 | On | Shows the playing track on the night overlay. The line shows only while the phone plays a track and sends its title or artist. |
 | Dimmer opacity | 4.0.0 | 50% | How dark the dimmer makes the screen, 10 to 90 percent in steps of 10. |
+| Night overlay while locked | 4.1.0 | Off | Shows the night overlay automatically when the unit is locked, with a two-finger swipe to toggle between Night overlay and map. |
+| Two-finger media gestures while locked | 4.1.0 | Off | Enables opt-in two-finger media gestures (next, previous, play/pause) while the unit is locked. |
 
 ---
 
@@ -790,8 +805,9 @@ lists the fixes for that model.
 
 | Setting | Since | Shown when | Default | What it does |
 |---|---|---|---|---|
-| Head unit model | 4.0.0 | always | Not selected | Choose this unit's model if it is in the list: Not selected or Adayo (Haval). Keep Not selected if your model is not listed. |
+| Head unit model | 4.0.0 | always | Not selected | Choose this unit's model if it is in the list: Not selected, Adayo (Haval), or Lynk & Co (09). Keep Not selected if your model is not listed. |
 | Pause Android Auto projection on Reverse gear | 4.0.0 | Adayo (Haval) is chosen | Off | While the car is in Reverse, the app releases Android Auto video focus so the rear camera can show. The projection comes back when Reverse ends. The row can be turned on only where the app can reach the unit's MCU. Otherwise the screen says that MCU access is unavailable. |
+| Lynk & Co (09) Wi-Fi fix | 4.1.0 | Lynk & Co (09) is chosen | Off | Bypasses TBOX IPCP routing and enables the head unit's internal Wi-Fi on Lynk & Co 09 units. |
 
 ---
 
