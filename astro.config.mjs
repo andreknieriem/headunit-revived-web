@@ -37,6 +37,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Wired USB', slug: 'guides/wired' },
 						{ label: 'Wireless Connection', slug: 'guides/wireless' },
+						{ label: 'Apple CarPlay', slug: 'guides/carplay' },
 						{ label: 'Intent (Power Users)', slug: 'guides/automation' },
 					],
 				},
