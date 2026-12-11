@@ -3,25 +3,26 @@ title: Changelog
 description: Keep track of the latest changes and improvements in Open Headunit.
 ---
 
-## v.4.2.0-beta2
+## v.4.2.0
 - **Apple CarPlay (Experimental, verified on real hardware):**
-  - **Three CarPlay Modes:** Supports USB CarPlay dongles, Native Wired USB CarPlay (userspace IPv6/TCP/UDP over USB CDC-NCM, no VPN required), and Native Wireless CarPlay (Bluetooth iAP2 + 5 GHz Wi-Fi Direct + mDNS + AirPlay; native modes require a user-supplied MFi identity) (#1374, thanks to @o-jcardenass).
-  - **Wireless Media Audio & OEM Audio Focus:** Enable Wireless CarPlay media audio via stream type 102 (AAC-LC 44.1/48 kHz) so audio routes to the head unit instead of the iPhone speaker (#1391). Request Android Audio Focus (API 16–35) and apply per-channel volume offsets in `AudioDecoderBoxSink` so OEM head units (Geely/Neusoft, Topway, FYT) route CarPlay audio to the speakers (#1396), and prevent retiring reader threads from ending new sessions.
-  - **Platform Selector & UI Integration:** Choose between Android Auto, Apple CarPlay, or Both with filtered settings, setup wizard step, fullscreen / RHD / night mode / FPS / DPI options, HID steering-wheel & hardware keys, Home screen CarPlay card, styled exit dialog, "Switch driver" support for iPhones, and AA/CarPlay mutual exclusion (#1386, #1389).
-- **USB, Native AA & Self Mode:**
-  - **Auto-Request USB Permission:** New "Automatically request USB permission" setting under General (enabled by default across all 26 locales) so Android head units and permanently plugged-in USB dongles reconnect automatically after reboot (#1399, fixes #1388).
-  - **Legacy Native AA Channel Gating:** Gate WPP TCP endpoint advertisement on real channel availability and remembered channel refusals (`NO_SUPPORTED_WIFI_CHANNELS`), with 2.4 GHz Bluetooth capability fallback on pre-Android 10 devices (#1351, thanks to @benzntech).
-  - **Vehicle Type via Car Bluetooth:** Select the car's own Bluetooth link under Vehicle Info so a session reports as a car while connected to it (#1387, thanks to @mark-alexander-hub).
-  - **Self Mode:** Leave the local media player, audio focus, and device GPS untouched in loopback sessions, and report clearly when Android Auto is not installed (#1336, thanks to @o-jcardenass).
-- **Video, Performance & Overlays:**
-  - **Performance Overlay:** New optional live Link bit-rate line (`Link: X.X Mbps (V … / A …)`, off by default) and drag-to-reorder overlay lines (#1402, thanks to @o-jcardenass).
-  - **CPU & Video Fixes:** Cut CPU work during projection and start-up on slow head units, narrow 2.4 GHz video cap (#1332, thanks to @o-jcardenass), fix COVER scale margins & touch mapping on ultrawide displays (#1382, fixes #1378), use TI Ducati visible crop rectangle on OMAP/CQ1301 units (#1384, thanks to @Liandr), and remove the legacy Forced Scale toggle (#1390).
-- **Automation, Audio, Navigation & Build:**
-  - **Car Mode & Exit:** Hold Android Car Mode only while projection is live, and add "Exit stops everything" under Automation across all 26 locales (#1394, thanks to @o-jcardenass).
-  - **Locked Unit:** Add "Lock again when idle" timeout (15 s to 5 min) when "Show over lock screen" is enabled, and fix device-admin row refresh (#1375, thanks to @DukeShank).
-  - **Topway / OEM Bluetooth & Media Keys:** Only ask `com.ts.MainUI` to switch audio when Audio Sink is enabled, and preserve media key passthrough with active OEM Bluetooth (#1381, fixes #1379, #1380).
-  - **Navigation Broadcast Permission:** Align `NAVIGATION_UPDATE` manifest permission with `NavigationUpdateIntent.BROADCAST_PERMISSION` (#1398, fixes #1397, thanks to @BoroBro).
-  - **Home & Build:** Simplify USB wireless dongle wording on the Home card (#1383) and enable R8 optimization for release builds.
+  - **Three CarPlay Modes:** Supports USB CarPlay dongles, Native Wired USB CarPlay (userspace IPv6/TCP/UDP over USB CDC-NCM, no VPN required), and Native Wireless CarPlay (Bluetooth iAP2 + 5 GHz Wi-Fi Direct + mDNS + AirPlay; native modes require a user-supplied MFi identity) (#1374, thanks to @o-jcardenass for the initial implementation and TCP/unplug hardening).
+  - **Audio & Platform Integration:** Wireless CarPlay AAC-LC audio routing, Android Audio Focus (API 16–35) and per-channel volume offsets for OEM head units, platform selector (Android Auto / Apple CarPlay / Both) with setup wizard & strict settings filtering, OEM "Return to Car" icon, HID steering-wheel & hardware keys, wireless driver switching, and clean screen teardown when unplugging (#1386, #1389, #1391, #1396, #1414, #1427).
+- **Calls, Car Launcher & Exit:**
+  - **Call Handling:** Raise the projection screen during calls on any connected session (not just Self Mode / FYT), add a "Keep calls on the phone" switch (off by default, via silent HFP hold), and integrate the hzbhd / Boda AC8257 vendor Bluetooth service (`SET_AA_DEVICE`, `DISABLE_HFP`) with automatic fallback (#1417, thanks to @o-jcardenass).
+  - **Car Launcher Resume:** Pass straight back to the active Android Auto projection when returning from an OEM screen or foreign app (e.g. NTG, factory radio, reverse camera) via `HOME`, while staying on Home after intentional backgrounding or a direct Home press (#1430).
+  - **Car Mode & Exit:** Hold Android Car Mode only while a projection session is live, add "Exit stops everything" under Automation across all 26 locales (#1394, thanks to @o-jcardenass), and remove Open Headunit from Recent Apps (`finishAndRemoveTask()` on API 21+) when it is enabled (#1411, fixes #1409, thanks to @FasteryXD).
+- **Video, Performance & Second Screen:**
+  - **CPU & Video:** Cut CPU work during projection and start-up on slow head units, narrow the 2.4 GHz video cap (#1332, thanks to @o-jcardenass), answer `VideoFocusRequest(PROJECTED)` on the main display (#1415, thanks to @andreanicoletto), fix COVER margins & touch mapping on ultrawide displays (#1382, fixes #1378), use the TI Ducati visible crop rectangle on OMAP/CQ1301 units (#1384, thanks to @Liandr), and remove the legacy Forced Scale toggle in favor of Video Fit Mode (#1390).
+  - **Performance Overlay:** New optional live Link bit-rate line (`Link: X.X Mbps (V … / A …)`, off by default) and reorderable overlay lines (#1402, thanks to @o-jcardenass).
+  - **Second Screen:** Floor the auxiliary video-focus keyframe cycle at 5 s to eliminate ~1.2 s RTP flicker/stalls with millisecond refresh storage and a 0.1 s option (#1412, fixes #1410, thanks to @Shalva77), and allow network receivers to specify a visible picture sub-frame (`aux-network-picture-width` / `aux-network-picture-height`) (#1419, thanks to @andreanicoletto).
+- **Audio, Media Keys, USB & Native AA:**
+  - **Media Keys & Topway:** Reclaim steering-wheel media keys for Android Auto after returning from the head unit's radio or music app (#1416, refs #1171, thanks to @o-jcardenass); only ask Topway `com.ts.MainUI` to switch audio when Audio Sink is enabled and preserve media key passthrough with active OEM Bluetooth (#1381, fixes #1379, #1380).
+  - **USB & Native AA:** New "Automatically request USB permission" setting under General (enabled by default across all 26 locales) for automatic post-reboot dongle reconnection (#1399, fixes #1388); gate WPP TCP endpoint advertisement on real channel availability and remembered refusals with 2.4 GHz Bluetooth fallback on pre-Android 10 (#1351, thanks to @benzntech); simplify USB wireless dongle wording on the Home card (#1383).
+- **Automation, Navigation, Theming & Build:**
+  - **Background Sessions & GPS:** Start the AAP message loop from `AapService` for `no_ui` background sessions (#1418) and declare `ACCESS_BACKGROUND_LOCATION` in GitHub builds only (never requested automatically) so background sessions can use unit GPS when granted (#1420, thanks to @andreanicoletto).
+  - **Navigation Broadcasts:** Declare `com.andrerinas.headunitrevived.permission.NAVIGATION_UPDATE` in the manifest (#1398, fixes #1397, thanks to @BoroBro) and pass the route destination address (`destination` extra) through `NAVIGATION_UPDATE` (#1428, thanks to @andreanicoletto).
+  - **App Theme & Locked Unit:** Add "System theme signal" following a head unit's own light/dark setting (with a BAIC BJ30/BJ30E profile, custom key/value detection, and matching system bar colors) (#1405, thanks to @V-Ad); add "Lock again when idle" timeout (15 s to 5 min) under Automation when "Show over lock screen" is enabled (#1375, thanks to @DukeShank).
+  - **Vehicle Type, Self Mode & Build:** Allow selecting the car's own Bluetooth link under Vehicle Info (#1387, thanks to @mark-alexander-hub), leave local media/audio focus/GPS untouched in Self Mode (#1336, thanks to @o-jcardenass), and enable R8 optimization for release builds.
 
 ## v.4.1.0
 - **Second Screen & Display:**

@@ -4,7 +4,7 @@ description: Detailed explanation of all configuration options in Open Headunit.
 ---
 
 Every configuration option in Open Headunit, in the order the app presents them. This page
-describes **v4.1.0**.
+describes **v4.2.0**.
 
 The `Since` column is the release an option first shipped in. If an option below is missing from
 your build, check that column first.
@@ -21,9 +21,9 @@ search box at the top searches both tabs at once.
 Mode. It hides whole categories of settings you have said you do not use:
 
 * the entire **Wireless Connection** category needs WiFi selected
-* **Use Native USB Driver**, **Detect plugged-in phones/AA dongles** and the USB auto-start rows need USB
-* **Stay in Android Auto during calls** needs Self Mode
+* **Use Native USB Driver**, **Detect plugged-in phones/AA dongles**, **Automatically request USB permission** and the USB auto-start rows need USB
 * **Use this unit's GPS in Android Auto** is hidden when Self Mode is the only mode selected
+* **Platform** (*Android Auto*, *Apple CarPlay*, or *Both*) hides Android Auto–only rows when set to Apple CarPlay only
 
 Selecting nothing means everything is shown.
 
@@ -70,11 +70,13 @@ the condition goes away, and it is not a setting.
 |---|---|---|---|---|---|
 | Auto-Optimize Settings | 1.15.1 | Basic | always | — | Opens the setup wizard again. It covers connection, video, display, audio, start-up, launcher, GPS and vehicle steps. It saves each step when you leave it. Start here for a black screen or wrongly sized UI. |
 | Permissions | 3.2.0 | Advanced | always | — | Opens the permissions checklist. See its own section below. |
+| Platform | 4.2.0 | Basic | always | Android Auto | Chooses whether Open Headunit runs **Android Auto**, **Apple CarPlay (experimental)**, or **Both**, and filters Settings and Home screen cards accordingly. |
 | Connection mode | 3.2.0 | Basic | always | All | Multi-select of USB, WiFi, Self Mode. Controls which categories the rest of Settings shows. Applied immediately. |
 | App Language | 1.13.3 | Basic | always | System Default | UI language. Applied immediately. |
 | Vehicle information | 2.1.1 | Advanced | always | — | Opens the vehicle identity screen. See its own section below. |
 | Head unit Bluetooth address | 1.0.0 | Advanced | always | Not Set | This head unit's own Bluetooth address, which the phone uses to recognise it in every connection mode. Leave it empty to detect it. Type it where Android returns a masked address. The dialog also holds the checkbox **Keep the phone's Media audio on over USB**. It stops Android Auto from turning off the phone's Bluetooth Media audio in a USB session. Phone calls may then stay on the phone. |
 | Detect plugged-in phones/AA dongles | 2.2.2 | Basic | USB mode | On | Lets Android offer Open Headunit when a phone or Android Auto dongle is plugged in, and remember your choice. Off: Android does not offer it, so use the USB button and answer a dialog each time. Earlier builds listed it in Auto-start settings. |
+| Automatically request USB permission | 4.2.0 | Advanced | USB mode | On | Automatically requests Android USB permission for plugged-in phones and wireless USB dongles after reboot or attach instead of waiting for Android's USB chooser. |
 | Use Native USB Driver | 3.1.0 | Advanced | Android 5.0+, USB mode | Off | Uses libusb for the USB data path instead of Android's USB accessory stack. Fixes instability and random disconnects on some units and cables. Note it still opens the device through Android, so permissions and enumeration are unchanged. |
 | Show Toast Messages | 3.2.0 | Advanced | always | On | Status popups on connect, disconnect and mode switching. |
 | GAL Compatibility Mode | 4.1.0 | Advanced | always | Auto | Selects the Android Auto GAL protocol version announced to the phone (supports 1.6, 5.0, 5.1, 6.0 and 6.1). Moved to General in 4.1.0 with clearer help text. |
@@ -214,9 +216,8 @@ connection priority and driver selection.
 | Custom Insets (Margins) | 1.13.0 | Advanced | always | 0, 0, 0, 0 | Left, top, right and bottom margins in pixels, with a live preview. Essential on units whose system bars sit over the app's own buttons. The plus and minus buttons step by 10 and stop at 0; a typed value is taken as it is, with no upper limit. Applied immediately. |
 | Pixel aspect ratio | 3.2.0 | Advanced | always | 10000 | Correction for non-square pixels, times 10000, so 10000 means square. Fixes stretching on ultrawide and panoramic automotive panels. |
 | View mode | 1.2.0 | Basic | always | **TextureView** | Which rendering backend draws the projection. |
-| Forced Scale (Legacy Fix) | 2.2.0 | Advanced | View mode is SurfaceView | Off | Corrects scaling on some older devices. Only use it if the image looks distorted or shifted. Needs a reconnect. |
 | HUD Mode (Horizontal Flip) | 3.2.0 | Advanced | always | Off | Mirrors the picture horizontally for windshield reflection. Requires TextureView or GLES20; it does not work with SurfaceView. |
-| Second screen | 4.1.0 | Advanced | always | Off | Offers Android Auto a second display (such as an instrument cluster) and routes its picture to a secondary Android display, the network, a USB adapter, or an RTP receiver. |
+| Second screen | 4.1.0 | Advanced | always | Off | Offers Android Auto a second display (such as an instrument cluster) and routes its picture to a secondary Android display, the network, a USB adapter, or an RTP receiver (4.2.0 adds 0.1 s RTP refresh and optional `aux-network-picture-width`/`height` sub-frame sizing). |
 
 **Resolution:** Auto, 480p (800x480), 720p, 1080p, 1440p (2K), 2160p (4K). The list marks the
 resolution recommended for your panel, and flags anything 2560 pixels wide or more as high
@@ -279,8 +280,11 @@ memory. *Always* and *Never* do exactly what they say.
 | Auto-start settings | 2.1.0 | Basic | always | — | Opens the auto-start screen. See its own section below. |
 | Auto-Connect Settings | 1.15.0 | Basic | always | — | Opens the auto-connect screen. See its own section below. |
 | Close app on disconnect | 2.1.0 | Advanced | Use as Car Launcher is off, and the app is not the default Home app | Off | Closes the app when Android Auto disconnects, so the unit goes back to its own screens. If Reopen on reconnection, Start on boot or Start on screen on is on, the app warns you first, because those want the app open. |
-| Stay in Android Auto during calls | 3.3.0 | Advanced | Self Mode selected | On | Self Mode only. Brings the projection back over the phone's own call screen when a call starts. |
-| Android Auto Exit Action | 3.4.0 | Advanced | Use as Car Launcher is off, and the app is not the default Home app | Disconnect Session | What happens when you tap Exit in Android Auto: **Return to OEM Launcher (Minimize)** (shows this unit's own home screen), **Return to App Home** (shows the Open Headunit home screen), or **Disconnect Session** (ends the session). |
+| Exit stops everything | 4.2.0 | Advanced | always | Off | Stops background services and removes Open Headunit from Android's Recent Apps overview (`finishAndRemoveTask()` on API 21+) when you choose Exit. |
+| Stay in Android Auto during calls | 3.3.0 | Advanced | always | On | Brings the projection back over a unit's or phone's own call screen when a call starts (expanded from Self Mode / FYT to all connected sessions in 4.2.0). |
+| Keep calls on the phone | 4.2.0 | Advanced | always | Off | Keeps the head unit's own hands-free client off the phone during a session (via silent HFP hold, or vendor BT service on hzbhd / Boda AC8257 units) so calls stay on the phone. Call audio then comes from the phone rather than the car speakers. |
+| Lock again when idle | 4.2.0 | Advanced | Show over lock screen is on | Off | Automatically re-locks the device after an idle timeout (15 s to 5 min) when "Show over lock screen" is enabled. |
+| Android Auto Exit Action | 3.4.0 | Advanced | always | Disconnect Session | What happens when you tap Exit in Android Auto or the OEM "Return to Car" icon in CarPlay: **Return to OEM Launcher (Minimize)**, **Return to App Home**, or **Disconnect Session**. |
 | Allow external configuration | 3.4.0 | Advanced | always | Off | When enabled, allows external automation applications (Tasker, MacroDroid, ADB) to change settings remotely via broadcast intents (`AutomationReceiver`). |
 
 ## Input Settings
@@ -319,7 +323,8 @@ That is not a setting; it is always on.
 | Hide the Phone's Signal | 3.3.0 | Advanced | always | Off | Asks Android Auto not to show the phone's signal strength. Some newer Android Auto versions ignore this request. |
 | Hide the Phone's Battery Level | 3.3.0 | Advanced | always | Off | Asks Android Auto not to show the phone's battery level. Same caveat. |
 | Hide the Exit Button | 4.1.0 | Advanced | GAL 5.0+ | Off | Asks Android Auto to hide its return-to-car exit arrow (`NATIVE_UI_AFFORDANCE`). Applies at the next connection. |
-| System bar color | 4.1.0 | Advanced | always | Default | Sets a custom color for the Android system bars using an RGB picker with automatic icon contrast. |
+| System bar color | 4.1.0 | Advanced | always | Default | Sets a custom color for the Android system bars using an RGB picker with automatic icon contrast (follows System theme signal per theme in 4.2.0). |
+| System theme signal | 4.2.0 | Advanced | always | Off | Follows a head unit's own light/dark system setting when it never changes Android night mode (includes a BAIC BJ30/BJ30E `key_c52x_skin` profile and custom key/value detection). |
 
 ## More Features
 
@@ -349,7 +354,7 @@ That is not a setting; it is always on.
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Performance overlay | 3.5.0 | Advanced | always | — | Opens the performance overlay sub-screen to choose corner position and toggle individual metric lines (FPS, CPU, Temperature, Frame age, Battery, Free memory, WiFi signal). Replaces the old inline toggle. |
+| Performance overlay | 3.5.0 | Advanced | always | — | Opens the performance overlay sub-screen to choose corner position, toggle individual metric lines (FPS, CPU, Temperature, Frame age, Battery, Free memory, WiFi signal, and in 4.2.0 an optional live Link bit-rate line), and reorder the lines. |
 | Log Level | 2.0.0 | Advanced | always | Info | Verbose, Debug, Info, Warning, Error, Silent. **Silent also switches background capture off.** Bug reports usually need Verbose: Info omits the connection lines that carry the signal. Applied immediately. |
 | Log Source | 3.0.0 | Advanced | always | Logcat | **Logcat:** the Android system buffer, which needs ADB permissions on newer Android versions. **Direct to file:** the app writes its own events straight to a file, which needs no permission. |
 | Log Storage Location | 3.2.3 | Advanced | always | Default (App Storage) | Default keeps logs in the app's private folder; Downloads Folder puts them somewhere a file manager on a legacy head unit can actually reach. Asks for storage permission. |
@@ -384,7 +389,7 @@ Has a Save button.
 | Model (vehicle) | 2.1.1 | Desktop Head Unit | Vehicle model, for example Civic or Corolla. |
 | Year | 2.1.1 | 2025 | Vehicle year. Rejected if it is not a valid year, or later than this one. |
 | Vehicle ID | 2.1.1 | headlessunit-001 | Internal identifier only. **Changing it makes your phone treat this as a different car and reset your Android Auto preferences for it.** |
-| Vehicle Type | 3.3.0 | Car | Car, Truck, or Motorcycle. Forced to Motorcycle whenever the head unit microphone is switched off, because that is what makes the phone record for itself; the screen says so when it happens. |
+| Vehicle Type | 3.3.0 | Car | Car, Truck, or Motorcycle. Forced to Motorcycle whenever the head unit microphone is switched off, because that is what makes the phone record for itself; the screen says so when it happens. In 4.2.0 you can also select the car's own Bluetooth link so a session reports as a car while connected to it. |
 | Right-hand drive | 1.10.0 | Off | Positions the projected UI for right-side driving. |
 | Make (head unit) | 2.1.1 | Google | Head unit manufacturer. |
 | Model (head unit) | 2.1.1 | Desktop Head Unit | Head unit model. |
