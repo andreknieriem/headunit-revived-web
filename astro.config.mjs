@@ -1,7 +1,16 @@
 // @ts-check
+import fs from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
+
+function readLatestChangelogVersion() {
+	const changelog = fs.readFileSync(new URL('./src/content/docs/changelog.md', import.meta.url), 'utf8');
+	const match = changelog.match(/^##\s+v\.?([0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.]+)?)/m);
+	return match ? `v${match[1]}` : '';
+}
+
+const latestVersion = readLatestChangelogVersion();
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,6 +20,14 @@ export default defineConfig({
 		starlight({
 			title: 'Open Headunit',
 			description: 'Turn your Android device into a modern Android Auto Headunit.',
+			head: latestVersion
+				? [
+						{
+							tag: 'style',
+							content: `:root { --app-version: "${latestVersion}"; }`,
+						},
+					]
+				: [],
 			logo: {
 				src: './src/assets/logo.png',
 			},

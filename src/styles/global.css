@@ -11,7 +11,7 @@
 }
  
 .hero h1::after {
-  content: "v4.1.0";
+  content: var(--app-version, "");
   display: inline-block;
   background-color: var(--color-accent);
   color: white;
