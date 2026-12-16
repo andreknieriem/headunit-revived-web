@@ -4,7 +4,7 @@ description: Detailed explanation of all configuration options in Open Headunit.
 ---
 
 Every configuration option in Open Headunit, in the order the app presents them. This page
-describes **v4.2.0**.
+describes **v4.2.1**.
 
 The `Since` column is the release an option first shipped in. If an option below is missing from
 your build, check that column first.
@@ -250,6 +250,7 @@ the Android Auto monochrome option.
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
 | Audio Sink | 1.8.0 | Basic | always | On | Whether this unit plays Android Auto's audio at all. Off leaves the sound on the phone. Calls never use this audio. |
+| Maps Audio Only | 4.2.1 | Advanced | Audio Sink on | Off | Keeps system sounds and navigation speech/guidance audio while omitting the media sink and hands-free Bluetooth service, so music and calls stay on the phone. |
 | Static Audio Focus | 2.3.1 | Advanced | Audio Sink on | Off | Makes the phone believe audio focus is always held, so a generic head unit does not lose its audio routing. Also ducks media in software while a navigation or assistant prompt plays, and restores it 1.5 seconds after the prompt ends. |
 | Pause Other Audio During Playback | 3.2.4 | Advanced | Audio Sink on | Automatic | Whether Android Auto playback takes system audio focus, which silences other sources such as a built-in FM radio. Automatic, Always, or Never. |
 | Audio Streams | 3.3.0 | Basic | always | — | Opens the per-channel routing screen. See its own section below. |
@@ -810,8 +811,9 @@ lists the fixes for that model.
 
 | Setting | Since | Shown when | Default | What it does |
 |---|---|---|---|---|
-| Head unit model | 4.0.0 | always | Not selected | Choose this unit's model if it is in the list: Not selected, Adayo (Haval), or Lynk & Co (09). Keep Not selected if your model is not listed. |
-| Pause Android Auto projection on Reverse gear | 4.0.0 | Adayo (Haval) is chosen | Off | While the car is in Reverse, the app releases Android Auto video focus so the rear camera can show. The projection comes back when Reverse ends. The row can be turned on only where the app can reach the unit's MCU. Otherwise the screen says that MCU access is unavailable. |
+| Head unit model | 4.0.0 | always | Not selected | Choose this unit's model if it is in the list: Not selected, Adayo (Haval), Lynk & Co (09), or TS / Tengshi (Topway). Keep Not selected if your model is not listed. |
+| Pause Android Auto projection on Reverse gear | 4.0.0 | Adayo (Haval) or TS / Tengshi is chosen | Off | While the car is in Reverse, keeps Android Auto off the rear camera and restores projection when Reverse ends (via MCU on Adayo, or `com.ts.MainUI` on TS / Tengshi units in 4.2.1). |
+| TS / Tengshi audio handback | 4.2.1 | TS / Tengshi is chosen | Off | Switches `com.ts.MainUI` work mode back to Android so Android Auto sound plays without bouncing back to the OEM launcher. |
 | Lynk & Co (09) Wi-Fi fix | 4.1.0 | Lynk & Co (09) is chosen | Off | Bypasses TBOX IPCP routing and enables the head unit's internal Wi-Fi on Lynk & Co 09 units. |
 
 ---
