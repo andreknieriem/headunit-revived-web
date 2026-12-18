@@ -14,7 +14,8 @@ description: Keep track of the latest changes and improvements in Open Headunit.
   - **Native AA (ZBT) Auto-Reconnect:** Keep watching the ZXW / Zlink Bluetooth module (`127.0.0.1:3152`) after a session ends so reconnecting the phone in the head unit's Bluetooth app automatically restarts Android Auto (#1465, thanks to @Pyro1992).
   - **Native Hotspot Band Row on Android 8+:** Keep the **Hotspot band** row visible on Android 8+ so selecting **5 GHz only** switches to the unit's system hotspot (#1473, thanks to @mohammed-just).
   - **System Theme Signal for AA & CarPlay:** Follow the "System theme signal" (e.g. BAIC BJ30 / BJ30E `key_c52x_skin` or custom key) for Android Auto and Native CarPlay night mode as well (#1462, thanks to @V-Ad).
-- **Exit & Settings:**
+- **Exit, USB Auto-Start & Settings:**
+  - **USB Auto-Start Loading Screen:** Show the loading screen immediately when plugging in a phone while Open Headunit is already open or in the background (`MainActivity.onNewIntent()`), replacing an automatic Bluetooth start pill if active (#1477, fixes #808, thanks to @mark-alexander-hub).
   - **Exit Notification Fix:** Prevent `AapService.onTaskRemoved()` from restarting the foreground service during user-initiated shutdown (`finishAndRemoveTask()` with "Exit stops everything"), so no lingering notification stays in the shade (#1475, fixes #1458, thanks to @FasteryXD).
   - **Settings Scroll Position:** Preserve the current scroll position and active category in the Settings list after saving a theme change (#1461, thanks to @V-Ad).
 
