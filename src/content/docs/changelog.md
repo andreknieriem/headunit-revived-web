@@ -3,6 +3,21 @@ title: Changelog
 description: Keep track of the latest changes and improvements in Open Headunit.
 ---
 
+## v.4.2.2
+- **Apple CarPlay:**
+  - **Dedicated CarPlay DPI:** Independent `carplay-dpi` setting for Native CarPlay and USB CarPlay boxes with Small / Medium / Large / Auto presets and collapsible slider/input in both *Settings → Graphics → DPI* and the Setup Wizard across all 26 locales (#1464, thanks to @o-jcardenass for testing and edge-case fixes).
+  - **Android 4.2 & Hotspot Wireless CarPlay:** Support Native CarPlay down to Android 4.2 (API 17, via libusb) and add Wireless CarPlay over the head unit's own hotspot alongside Wi-Fi Direct (#1446, thanks to @o-jcardenass).
+  - **Built-in Local Identity File Picker:** Add a built-in multi-select local file picker fallback (plus optional `ACTION_GET_CONTENT`, accepting `.pk8` / `.p8` keys as well) for importing certificate and key files on head units without `DocumentsUI` (e.g. Topway TS18), across all 26 locales (#1472, #1473, fixes #1471).
+  - **Carlinkit CPC200-CCPA (`1314:1521`) Subclass `F0`:** Accept bare `1314:1521` dongles reporting interface subclass `F0` as well as `FF` (#1469, thanks to @iangabrielsanchez).
+- **Audio, Wireless & Dark Mode:**
+  - **Audio Routing (Android Automotive OS):** New **Audio Routing** setting under *Settings → Audio Streams* (API 23+, across all 26 locales) with Android Automotive OS (`FEATURE_AUTOMOTIVE`) car audio usages (`USAGE_MEDIA`, `USAGE_ASSISTANCE_NAVIGATION_GUIDANCE`, `USAGE_ASSISTANT`, `USAGE_ASSISTANCE_SONIFICATION`); Automatic keeps legacy Android streams on standard head units (#1460, thanks to @gschuurman).
+  - **Native AA (ZBT) Auto-Reconnect:** Keep watching the ZXW / Zlink Bluetooth module (`127.0.0.1:3152`) after a session ends so reconnecting the phone in the head unit's Bluetooth app automatically restarts Android Auto (#1465, thanks to @Pyro1992).
+  - **Native Hotspot Band Row on Android 8+:** Keep the **Hotspot band** row visible on Android 8+ so selecting **5 GHz only** switches to the unit's system hotspot (#1473, thanks to @mohammed-just).
+  - **System Theme Signal for AA & CarPlay:** Follow the "System theme signal" (e.g. BAIC BJ30 / BJ30E `key_c52x_skin` or custom key) for Android Auto and Native CarPlay night mode as well (#1462, thanks to @V-Ad).
+- **Exit & Settings:**
+  - **Exit Notification Fix:** Prevent `AapService.onTaskRemoved()` from restarting the foreground service during user-initiated shutdown (`finishAndRemoveTask()` with "Exit stops everything"), so no lingering notification stays in the shade (#1475, fixes #1458, thanks to @FasteryXD).
+  - **Settings Scroll Position:** Preserve the current scroll position and active category in the Settings list after saving a theme change (#1461, thanks to @V-Ad).
+
 ## v.4.2.1
 - **TS / Tengshi / Topway Units:**
   - **Reverse Camera Hold:** Keep Android Auto off the reverse camera across repeated gear shifts (`TengshiReverseCameraHack`, #1425, fixes #1393, thanks to @o-jcardenass).

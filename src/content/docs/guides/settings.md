@@ -4,7 +4,7 @@ description: Detailed explanation of all configuration options in Open Headunit.
 ---
 
 Every configuration option in Open Headunit, in the order the app presents them. This page
-describes **v4.2.1**.
+describes **v4.2.2**.
 
 The `Since` column is the release an option first shipped in. If an option below is missing from
 your build, check that column first.
@@ -527,6 +527,7 @@ has a speaker button that plays a test tone through the stream you picked, befor
 
 | Setting | Since | Shown when | Default | What it does |
 |---|---|---|---|---|
+| Audio Routing | 4.2.2 | Android 6.0+ (API 23+) | Automatic | Chooses between **Automatic** (legacy Android streams on standard head units, Android Automotive OS car audio usages on `FEATURE_AUTOMOTIVE` units), **Legacy Android Streams**, or **Android Automotive Car Audio Usages** (`USAGE_MEDIA`, `USAGE_ASSISTANCE_NAVIGATION_GUIDANCE`, `USAGE_ASSISTANT`, `USAGE_ASSISTANCE_SONIFICATION`) for Android Auto and CarPlay. |
 | Separate Audio Streams | 2.2.2 | always | Off | Give the three channels their own output streams instead of one shared multimedia stream. May not work correctly on some devices. |
 | Media | 3.3.0 | always | Music | App playback: music, podcasts, radio, audiobooks. The only channel sent in stereo, at 48 kHz. With Separate Audio Streams off, this one row carries every channel. |
 | Guidance / Navigation | 3.3.0 | Separate Audio Streams on | Voice Call | Spoken turn-by-turn directions and the voice assistant's replies, 16 kHz mono. |
@@ -568,6 +569,7 @@ Automatic to use the device's own density.
 | Automatic | 1.3.0 | On | Uses the device density, which the row shows. |
 | DPI | 1.3.0 | device density | A typed value, with S, M, L and XL presets and an animated preview of the result. |
 | Use anyway / Use recommended | 3.5.0 | Off | A button that shows when Android Auto's minimum canvas of 748x450 dp would change the DPI you picked. In portrait the limit is 730 dp, because Google Maps can ignore touches below it. **Use anyway** sends your value as picked. The button then reads **Use recommended**, which goes back to the adjusted value. |
+| Apple CarPlay DPI | 4.2.2 | Auto | Independent DPI setting for Native CarPlay and USB CarPlay boxes (shown when Platform includes Apple CarPlay), with Small, Medium, Large and Auto presets plus a collapsible custom slider/input. |
 
 The screen warns in red when the resolution you chose is higher than your panel, naming the
 resolution it is actually limited to and confirming that the DPI is calculated for that.
